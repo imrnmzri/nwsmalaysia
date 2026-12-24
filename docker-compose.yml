@@ -1,8 +1,25 @@
 services:
   web:
     build: .
+    image: nwsmalaysia-web
     ports:
-      - "8000:80"
+      - "127.0.0.1:8000:80"
+    restart: unless-stopped
+    depends_on:
+      - refresher
+    volumes:
+      - cache:/app/cache:ro
+
+  # Updates the shared cache. refresh.php decides which sources are due.
+  refresher:
+    build: .
+    image: nwsmalaysia-web
+    user: www-data
+    init: true
+    command: sh -c "while true; do php bin/refresh.php; sleep 60; done"
     restart: unless-stopped
     volumes:
-      - ./:/var/www/html
+      - cache:/app/cache
+
+volumes:
+  cache:

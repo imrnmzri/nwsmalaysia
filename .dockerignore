@@ -1,0 +1,9 @@
+.git
+.gitignore
+.claude
+.env*
+README.md
+screenshot.png
+docker-compose.yml
+check_location.py
+cache
